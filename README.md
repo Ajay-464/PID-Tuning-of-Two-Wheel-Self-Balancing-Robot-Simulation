@@ -1,582 +1,539 @@
-<img width="1195" height="613" alt="Screenshot 2026-10-29 093543" src="https://github.com/user-attachments/assets/75c7df7d-56d6-4137-b589-d232720a7263" />Two-Wheeled Self-Balancing Robot Using PID Controller
+# Two-Wheeled Self-Balancing Robot Using PID Controller
 
-M.E. Mechatronics Project Report | Department of Production Technology
+**M.E. Mechatronics Engineering Project | Department of Production Technology**  
+**Madras Institute of Technology (MIT Campus), Anna University, Chennai**  
+**October 2026**
 
-MIT Campus, Anna University, Chennai — October 2026
+**Authors:** Ajay S (Reg. No. 2026608027)
 
-Authors: Ajay S (Reg. No. 2026608027) & Gokulavasan R (Reg. No. 2026608029)
+---
 
-Table of Contents
+## 1. Project Overview
 
-Abstract & System Overview
+A two-wheeled self-balancing robot is a practical application of the **inverted pendulum system**, an inherently unstable mechanical system that requires continuous feedback control to maintain its upright position.
 
-Mechanical Architecture & Hardware Specifications
+This project focuses on the design, development, mathematical modelling, PID controller implementation, and experimental validation of a low-cost autonomous two-wheeled self-balancing robot.
 
-Mathematical Modelling & System Dynamics
+The system uses an ESP8266 NodeMCU microcontroller, an MPU6050 six-axis Inertial Measurement Unit (IMU), and an L298N dual H-bridge motor driver to control two DC geared motors.
 
-Sensor Calibration & Signal Conditioning
+The MPU6050 continuously measures the robot's inclination. The ESP8266 processes the sensor readings and calculates corrective motor commands using a PID control algorithm.
 
-PID Controller Design, Tuning & Stability Analysis
+### Key Features
 
-Actuation, PWM Control & Motor Drive
+- Two-wheeled inverted pendulum configuration.
+- MPU6050-based orientation sensing and sensor fusion.
+- ESP8266 NodeMCU-based embedded control.
+- Experimentally tuned PID controller.
+- Real-time motor direction and speed control using PWM.
+- Automatic sensor calibration and low-pass filtering.
+- Safety cut-off for excessive inclination and sensor communication failure.
 
-Embedded Firmware Architecture & Safety Cut-Off
+### Final PID Parameters
 
-Bill of Materials & Cost Analysis
+| Parameter | Value |
+|:---|---:|
+| Proportional Gain (Kp) | 25 |
+| Integral Gain (Ki) | 0 |
+| Derivative Gain (Kd) | 1 |
+| Control Loop Frequency | 100 Hz |
+| PWM Frequency | 1 kHz |
+| PWM Resolution | 8-bit (0–255) |
+| Minimum PWM | 55 |
+| Safety Cut-off Angle | ±60° |
 
-Experimental Validation, Challenges & Future Scope
+### Project Demonstration
 
-References
+<img src="https://github.com/user-attachments/assets/75c7df7d-56d6-4137-b589-d232720a7263" width="100%" alt="Two-Wheeled Self-Balancing Robot Project"/>
 
-1. Abstract & System Overview
+---
 
-A two-wheeled self-balancing robot is a classic embodiment of the inverted pendulum on a moving cart—an inherently open-loop unstable mechatronic system. Left unactuated, any infinitesimal perturbation in the pitch angle ($\theta$) generates a destabilizing gravitational torque, causing the chassis to topple. To maintain an upright equilibrium, the system must continuously measure its angular inclination and drive its wheels underneath its falling centre of mass.
+## 2. Mechanical Design and Hardware Specifications
 
-This repository documents the complete design, mathematical modelling, firmware architecture, and experimental validation of a low-cost, autonomous two-wheeled self-balancing robot built around an ESP8266 NodeMCU microcontroller, an MPU6050 6-axis Inertial Measurement Unit (IMU), and an L298N dual H-bridge motor driver actuating two DC gear motors.
+### 2.1 Mechanical Architecture
 
-Key Performance Highlights
+The robot consists of a compact, rigid, two-deck steel chassis. The lower deck accommodates the battery pack and motor arrangement, while the upper deck houses the microcontroller, IMU sensor, and motor driver.
 
-Orientation Sensing: On-chip Digital Motion Processor (DMP) sensor fusion yielding pitch angle ($\theta$) converted from radians to degrees, zero-referenced via 500-sample start-up calibration, and smoothed with a first-order low-pass filter ($\alpha \in [0.05, 0.10]$).
+Two DC geared motors are mounted coaxially on opposite sides of the chassis to provide independent wheel actuation.
 
-Control Strategy: Discrete Proportional–Integral–Derivative (PID) controller executing deterministically at $100\text{ Hz}$ ($\Delta t = 10\text{ ms}$).
+<img src="https://github.com/user-attachments/assets/c293fba6-5d65-4131-a2c5-73e27cde062e" width="85%" alt="Mechanical chassis design"/>
 
-Final Tuned Gains (Latest Code): $K_p = 25$, $K_i = 0$, $K_d = 1$ (experimentally tuned).
+<img src="https://github.com/user-attachments/assets/c5fc6e75-962e-434f-8294-2706c99234e8" width="85%" alt="Self-balancing robot mechanical assembly"/>
 
-Actuation: Direct 8-bit software PWM ($0$ to $255$) at $1\text{ kHz}$ with dead-zone compensation ($\text{PWM}_{\min} = 55$).
+<img src="https://github.com/user-attachments/assets/658c7244-3d4a-4efd-8516-cf41992a5d4d" width="65%" alt="Robot hardware components"/>
 
-Safety Mechanism: Latched fault cut-off automatically halting motor actuation when $\vert{}\theta\vert{} > 60^\circ$ or upon sensor communication timeout.
+### 2.2 Mechanical Specifications
 
-2. Mechanical Architecture & Hardware Specifications
+| Parameter | Specification |
+|:---|:---|
+| Robot Configuration | Two-Wheeled Self-Balancing Robot |
+| Chassis Material | Steel |
+| Chassis Design | Two-Deck Configuration |
+| Overall Dimensions (H × W × L) | 155 × 95 × 150 mm |
+| Total Robot Mass | 0.670 kg |
+| Wheel Diameter | 65 mm |
+| Wheel Mass | 34 g per wheel |
+| Centre of Mass Height | 27.23 mm above wheel axle |
+| Body Moment of Inertia | 0.00260 kg·m² |
+| Gravitational Torque Constant | 1.0200 N·m/rad |
 
-2.1 Mechanical Chassis & Physical Parameters
+### 2.3 Electrical Architecture and Pin Mapping
 
-The robot employs a compact, rigid two-deck steel chassis designed to mount the heavy lithium-ion battery pack on the lower deck and the microcontroller, IMU, and motor driver on the upper deck. Two DC gear motors are mounted coaxially on opposite sides of the lower deck.
+The ESP8266 NodeMCU communicates with the MPU6050 through the I²C protocol. The L298N motor driver receives PWM signals for speed control and digital signals for motor direction control.
 
-Mechanical Parameter
+<img src="https://github.com/user-attachments/assets/02335b48-f7fd-46ce-a7f3-512ec3ef842a" width="100%" alt="Electrical architecture and hardware connections"/>
 
-Measured / Design Value
+**Pin Configuration**
 
-Chassis Material
+| Module | Module Pin | NodeMCU Pin | Function |
+|:---|:---|:---|:---|
+| MPU6050 | VCC | 3V3 | Power Supply |
+| MPU6050 | GND | GND | Common Ground |
+| MPU6050 | SDA | D2 (GPIO4) | I²C Data |
+| MPU6050 | SCL | D1 (GPIO5) | I²C Clock |
+| L298N | ENA | D5 (GPIO14) | Motor A PWM |
+| L298N | ENB | D6 (GPIO12) | Motor B PWM |
+| L298N | IN1–IN4 | Digital GPIOs | Motor Direction |
 
-Steel (2-deck configuration)
+**Power Supply Configuration**
 
-Overall Dimensions ($H \times W \times L$)
+- Three 3.7 V, 2200 mAh Li-ion cells are used for the motor supply.
+- The ESP8266 NodeMCU is powered through USB (5 V).
+- All modules share a common ground reference.
+- ENA and ENB jumpers are removed to enable PWM speed control.
 
-$155 \times 95 \times 150\text{ mm}$
+*Note: The exact IN1–IN4 GPIO assignments should be verified against the final firmware. Avoid unsuitable boot-configuration pin states during startup.*
 
-Total Robot Mass
+---
 
-$0.670\text{ kg}$
+## 3. Mathematical Modelling and System Dynamics
 
-Wheel Diameter ($2r_w$)
+The robot is modelled as an inverted pendulum mounted on a moving wheel assembly. The mathematical model is used to understand the system's instability and develop the required feedback controller.
 
-$65\text{ mm}$ (Mass: $34\text{ g}$ per wheel)
+### 3.1 Physical Model and Assumptions
 
-Height of Centre of Mass ($l$)
+The modelling process considers the following assumptions:
 
-$27.23\text{ mm}$ above wheel axle
+- The robot moves in a single vertical plane.
+- Pure rolling without slipping is assumed.
+- Small-angle operation is considered around the upright equilibrium position.
+- The approximations sin(θ) ≈ θ and cos(θ) ≈ 1 are applied.
+- Motor inductance, gearbox backlash, and nonlinear friction effects are neglected in the initial linear model.
 
-Body Moment of Inertia ($I$)
+<img src="https://github.com/user-attachments/assets/8b8c1933-1372-4fe6-9c13-98fe99240cfa" width="100%" alt="Inverted pendulum mathematical model"/>
 
-$0.00260\text{ kg}\cdot\text{m}^2$ $\left(I \approx \frac{1}{12}m(h^2 + d^2)\right)$
+<img src="https://github.com/user-attachments/assets/05b4dafb-77da-49de-9465-f5dabfe5d971" width="100%" alt="System dynamics and mathematical modelling"/>
 
-Gravitational Torque Constant ($\tau_g/\theta$)
+### 3.2 Nonlinear Equations of Motion
 
-$1.0200\text{ N}\cdot\text{m/rad}$
+Applying Newtonian mechanics to the horizontal force balance and rotational moment balance gives the following nonlinear equations.
 
-<img width="893" height="757" alt="Screenshot 2026-09-23 223242" src="https://github.com/user-attachments/assets/c293fba6-5d65-4131-a2c5-73e27cde062e" />
-<img width="1172" height="840" alt="Screenshot 2026-10-29 095633" src="https://github.com/user-attachments/assets/c5fc6e75-962e-434f-8294-2706c99234e8" />
-<img width="590" height="760" alt="Screenshot 2026-10-29 093522" src="https://github.com/user-attachments/assets/658c7244-3d4a-4efd-8516-cf41992a5d4d" />
+**Horizontal Force Equation**
 
+```math
+(M+m)\ddot{x}+b\dot{x}+ml\ddot{\theta}\cos\theta-ml\dot{\theta}^{2}\sin\theta=F
+```
 
-2.2 Electrical Architecture & Pin Mapping
+**Rotational Motion Equation**
 
-Because the ESP8266 NodeMCU operates on $3.3\text{ V}$ logic and lacks dedicated hardware PWM channels, PWM is generated in software via analogWrite(). The L298N ENA and ENB jumpers are removed to allow independent speed control of the left and right wheels. All grounds (NodeMCU, MPU6050, L298N, and battery pack) share a common ground ($0\text{ V}$).
+```math
+(I+ml^2)\ddot{\theta}+mgl\sin\theta=-ml\ddot{x}\cos\theta
+```
 
-Peripheral Module
+### 3.3 Linearised Equations
 
-Module Pin
+Using the small-angle approximations:
 
-NodeMCU Pin (GPIO)
+- sin(θ) ≈ θ
+- cos(θ) ≈ 1
+- θ̇² ≈ 0
 
-Functional Description
+The linearised equations become:
 
-MPU6050 (IMU)
+```math
+(M+m)\ddot{x}+b\dot{x}+ml\ddot{\theta}=F
+```
 
-VCC
+```math
+(I+ml^2)\ddot{\theta}-mgl\theta=-ml\ddot{x}
+```
 
-3V3
+### 3.4 Transfer Function Derivation
 
-$3.3\text{ V}$ regulated logic supply
+Defining:
 
-MPU6050 (IMU)
+```math
+A=M+m,\qquad B=I+ml^2
+```
 
-GND
+The open-loop transfer function relating horizontal ground force to pitch angle is:
 
-GND
+```math
+\frac{\Theta(s)}{F(s)}=
+\frac{-mls^2}
+{(As^2+bs)(Bs^2-mgl)-m^2l^2s^4}
+```
 
-Common ground reference
+Using the calculated model parameters:
 
-MPU6050 (IMU)
+```math
+\frac{\Theta(s)}{F(s)}=
+\frac{-0.10385s^2}
+{(1.435s^2+bs)(0.01870s^2-1.0197)-0.010785s^4}
+```
 
-SDA
+### 3.5 Motor and Actuator Dynamics
 
-D2 (GPIO4)
+The DC gear motors convert electrical energy into mechanical torque.
 
-$\text{I}^2\text{C}$ serial data line
+**Motor Voltage Equation**
 
-MPU6050 (IMU)
+```math
+V_a=L_a\frac{di}{dt}+R_ai+K_e\omega
+```
 
-SCL
+**Motor Torque Equation**
 
-D1 (GPIO5)
+```math
+\tau_m=K_ti
+```
 
-$\text{I}^2\text{C}$ serial clock line
+**Wheel Ground Force**
 
-L298N Driver
+```math
+F_w=\frac{G\eta\tau_m}{r_w}
+```
 
-ENA
+Where:
 
-D5 (GPIO14)
+- G = Gearbox ratio
+- η = Transmission efficiency
+- rw = Wheel radius
+- Kt = Motor torque constant
+- Ke = Back EMF constant
 
-PWM speed control — Channel A
+---
 
-L298N Driver
+## 4. Sensor Calibration and Signal Conditioning
 
-ENB
+The MPU6050 combines a three-axis accelerometer and a three-axis gyroscope to measure the robot's orientation and angular movement.
 
-D6 (GPIO12)
+The Digital Motion Processor (DMP) is used to calculate orientation through sensor fusion.
 
-PWM speed control — Channel B
+### 4.1 Angle Conversion
 
-L298N Driver
+The DMP provides pitch measurements in radians. These measurements are converted into degrees before being used by the PID controller.
 
-IN1–IN4
+```math
+\theta_{deg}=\theta_{rad}\times\frac{180}{\pi}
+```
 
-Digital GPIOs*
+### 4.2 Start-Up Calibration
 
-Direction control (avoid boot pins D3/D4 if possible)
+A calibration routine averages 500 stationary sensor readings during system startup.
 
-Right Motor
+The calculated average offset is subtracted from subsequent measurements to establish the upright reference position.
 
-OUT1, OUT2
+This helps eliminate the approximately 0.9° initial sensor bias.
 
-—
+### 4.3 Low-Pass Filtering
 
-Switched battery voltage (pulsed DC)
+A first-order low-pass filter is applied to reduce high-frequency sensor noise while maintaining a suitable control response.
 
-Left Motor
+```math
+\theta_f(k)=(1-\alpha)\theta_f(k-1)+\alpha\theta(k)
+```
 
-OUT3, OUT4
+| Filter Coefficient | Behaviour |
+|:---|:---|
+| α = 0.10 | Faster response with moderate filtering |
+| α = 0.05 | Stronger noise reduction with increased delay |
 
-—
+---
 
-Switched battery voltage (pulsed DC)
+## 5. PID Controller Design and Tuning
 
-Power Supply: Three $3.7\text{ V}$, $2200\text{ mAh}$ Li-ion cells power the L298N motor supply terminal. The ESP8266 NodeMCU is powered via USB ($5\text{ V}$ regulated internally to $3.3\text{ V}$).
+### 5.1 PID Control Principle
 
-<img width="1600" height="975" alt="image" src="https://github.com/user-attachments/assets/02335b48-f7fd-46ce-a7f3-512ec3ef842a" />
+The PID controller continuously calculates the difference between the desired upright position and the measured pitch angle.
 
-Note: Confirm exact IN1–IN4 pin definitions in the final .ino sketch, ensuring boot-configuration pins (GPIO0/D3, GPIO2/D4) are not pulled to invalid states during reset.
+The feedback error is:
 
-3. Mathematical Modelling & System Dynamics
+```math
+e(t)=\theta_{ref}-\theta(t)
+```
 
-3.1 Physical Model & Assumptions
+The continuous-time PID control equation is:
 
-The robot is modelled as a rigid inverted pendulum (body mass $m$, length to centre of mass $l$, inertia $I$) mounted on a wheeled cart (mass $M$, viscous friction coefficient $b$). Key assumptions include:
+```math
+u(t)=K_pe(t)+K_i\int_0^t e(\tau)d\tau+K_d\frac{de(t)}{dt}
+```
 
-Pure rolling without slipping in a single vertical plane (pitch $\theta$ and horizontal displacement $x$).
+The controller generates a corrective output that determines the direction and speed of the DC motors.
 
-Small-angle operation around the upright equilibrium ($\theta = 0$), allowing $\sin\theta \approx \theta$, $\cos\theta \approx 1$, and $\dot{\theta}^2 \approx 0$.
+### 5.2 Discrete PID Implementation
 
-Motor electrical inductance, gearbox backlash, and dead-zone nonlinearities are neglected in the first-order linear plant model.
+The controller operates at a fixed interval of 10 ms, corresponding to a 100 Hz control frequency.
 
-<img width="1600" height="844" alt="image" src="https://github.com/user-attachments/assets/8b8c1933-1372-4fe6-9c13-98fe99240cfa" />
-<img width="1225" height="762" alt="image" src="https://github.com/user-attachments/assets/05b4dafb-77da-49de-9465-f5dabfe5d971" />
+```math
+u(k)=K_pe(k)+K_i\sum_{j=0}^{k}e(j)\Delta t+
+K_d\frac{e(k)-e(k-1)}{\Delta t}
+```
 
-3.2 Nonlinear & Linearised Equations of Motion
+The controller output is limited to the PWM range of -255 to +255.
 
-Applying Newtonian mechanics to the cart horizontal force balance and the pendulum rotational moment balance about the axle yields the coupled nonlinear equations:
+### 5.3 Experimental PID Tuning
 
-$$(M + m)\ddot{x} + b\dot{x} + ml\ddot{\theta}\cos\theta - ml\dot{\theta}^2\sin\theta = F$$
+The PID gains were adjusted through physical testing using a sequential tuning approach.
 
-$$(I + ml^2)\ddot{\theta} + mgl\sin\theta = -ml\ddot{x}\cos\theta$$
+1. The integral and derivative gains were initially set to zero.
+2. The proportional gain was increased to obtain a restoring response.
+3. The derivative gain was increased to reduce oscillations and overshoot.
+4. The integral gain was maintained at zero because persistent steady-state correction was not required during the reported tests.
 
-Linearising around the upright unstable equilibrium ($\theta = 0$):
+**PID Tuning Results**
 
-$$(M + m)\ddot{x} + b\dot{x} + ml\ddot{\theta} = F$$
+| Tuning Stage | Kp | Ki | Kd | Observed Behaviour |
+|:---|---:|---:|---:|:---|
+| Initial Test | 18 | 0 | 0.8 | Baseline restoring response |
+| Final Tuned Values | 25 | 0 | 1 | Stable and responsive balancing |
 
-$$(I + ml^2)\ddot{\theta} - mgl\theta = -ml\ddot{x}$$
+**Final PID Gains**
 
-3.3 Transfer Function Derivation
+```text
+Kp = 25
+Ki = 0
+Kd = 1
+```
 
-Defining $A = M + m$ and $B = I + ml^2$, taking the Laplace transform with zero initial conditions, and eliminating $X(s)$ yields the open-loop transfer function from horizontal ground force $F(s)$ (N) to pitch angle $\Theta(s)$ (rad):
+The reported gains are experimentally tuned values expressed in the implementation's PWM-per-degree convention.
 
-$$\frac{\Theta(s)}{F(s)} = \frac{-mls^2}{(As^2 + bs)(Bs^2 - mgl) - m^2l^2s^4}$$
+### 5.4 PID Response and Tuning Analysis
 
-Substituting the calculated inertial parameters from the prototype report:
+The following figures illustrate the controller response, experimental tuning, and PID performance analysis.
 
-$$\frac{\Theta(s)}{F(s)} = \frac{-0.10385\,s^2}{(1.435\,s^2 + bs)(0.01870\,s^2 - 1.0197) - 0.010785\,s^4}$$
+<img src="https://github.com/user-attachments/assets/b840f98f-e883-4c86-8563-1930e7445f0c" width="100%" alt="PID controller response analysis"/>
 
-3.4 Motor & Actuator Dynamics
+<img src="https://github.com/user-attachments/assets/1ff67186-ed00-4a2c-b214-14f52576d620" width="100%" alt="PID tuning performance graph"/>
 
-The DC gear motors (TT Yellow BO Motor, $1:48$ gear ratio, $K_t \approx 0.011\text{ N}\cdot\text{m/A}$, stall current $800\text{–}1000\text{ mA}$) link the average applied voltage $V_{\text{avg}} \approx D \cdot V_{\text{supply}} - V_{\text{drop}}$ (where $V_{\text{drop}} \approx 2\text{ V}$ across the L298N) to ground force:
+<img src="https://github.com/user-attachments/assets/9a94cf21-d126-4cf0-a631-e726dc7e594a" width="100%" alt="Experimental PID controller analysis"/>
 
-$$V_a = L_a \frac{di}{dt} + R_a i + K_e \omega, \qquad \tau_m = K_t i, \qquad F_w = \frac{G \eta \tau_m}{r_w}$$
+<img src="https://github.com/user-attachments/assets/cd249f72-48fb-4763-b52b-b6a315415a45" width="100%" alt="Final PID tuning results"/>
 
-4. Sensor Calibration & Signal Conditioning
+### 5.5 Stability Analysis – Routh-Hurwitz Criterion
 
-The MPU6050 combines a 3-axis MEMS accelerometer and a 3-axis MEMS gyroscope with 16-bit ADC resolution. Using Jeff Rowberg’s I2Cdev and MPU6050_6Axis_MotionApps20 libraries, the on-chip Digital Motion Processor (DMP) computes orientation quaternions and extracts yaw, pitch, and roll via dmpGetYawPitchRoll(). Only the pitch angle ($\theta$) is used for balancing, as yaw drifts without a magnetometer.
+Neglecting friction and considering wheel acceleration as the control input, the simplified pitch dynamics are:
 
-4.1 Unit Conversion & Start-Up Calibration
+```math
+\ddot{\theta}=\frac{g}{l_{eff}}\theta-\frac{1}{l_{eff}}u
+```
 
-Radian-to-Degree Conversion: Raw DMP pitch readings are output in radians (e.g., an initial stationary reading of $1.270\text{ rad}$ corresponds to $72.77^\circ$). All angles are converted using $\theta_{\deg} = \theta_{\text{rad}} \times \frac{180}{\pi}$.
+Where:
 
-Offset Removal: Generic library offsets (Xg: 220, Yg: 76, Zg: -85, Za: 1788) were replaced by an automated start-up calibration routine that averages 500 stationary readings at boot and subtracts the mean offset (removing a constant bias of approximately $0.9^\circ$).
+```math
+l_{eff}=\frac{I+ml^2}{ml}
+```
 
-4.2 Low-Pass Filtering
+Without feedback control, the system is open-loop unstable due to the positive real pole.
 
-Stationary sensor fluctuations were measured at approximately $0.010\text{ rad}$ ($0.573^\circ$). To attenuate high-frequency noise without introducing excessive phase lag into the balancing loop, a discrete first-order low-pass filter is applied:
+Applying PD feedback gives the closed-loop characteristic equation:
 
-$$\theta_f(k) = (1 - \alpha)\theta_f(k - 1) + \alpha\theta(k)$$
+```math
+s^2+\frac{K_d'}{l_{eff}}s+
+\frac{K_p'-g}{l_{eff}}=0
+```
 
-$\alpha = 0.10$ (Initial setting): Reduces minor fluctuations with minimal phase delay.
+According to the Routh-Hurwitz stability criterion, the required conditions are:
 
-$\alpha = 0.05$ (Stronger filter): Produces a smoother trace but increases lag, which reduces phase margin.
+```math
+K_p'>g,\qquad K_d'>0
+```
 
-5. PID Controller Design, Tuning & Stability Analysis
+These conditions establish the theoretical stability requirements for the simplified model. The physical PID gains must be interpreted according to the actual control-input scaling.
 
-5.1 Control Law & Discrete Implementation
+---
 
-The feedback error is defined as $e(t) = \theta_{\text{ref}} - \theta(t)$, where $\theta_{\text{ref}}$ is the calibrated upright angle. The continuous-time PID control law is:
+## 6. Actuation and PWM Motor Control
 
-$$u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
+The L298N dual H-bridge motor driver controls the direction and speed of both DC gear motors.
 
-Executed deterministically every $\Delta t = 0.01\text{ s}$ ($100\text{ Hz}$) via micros() timing, the discrete algorithm is:
+The controller generates a signed PWM output. The sign determines motor direction, while the magnitude determines the applied PWM duty cycle.
 
-$$u(k) = K_p e(k) + K_i \sum_{j=0}^{k} e(j)\Delta t + K_d \frac{e(k) - e(k-1)}{\Delta t}$$
+### 6.1 PWM Configuration
 
-To prevent integral windup and actuator overflow, the output $u(k)$ is saturated to $[-255, +255]$ PWM counts, and the derivative term is computed from the filtered angle to avoid amplifying sensor noise.
+| Parameter | Value |
+|:---|---:|
+| PWM Frequency | 1 kHz |
+| PWM Resolution | 8-bit |
+| PWM Range | 0–255 |
+| Control Loop Frequency | 100 Hz |
+| Minimum PWM | 55 |
 
-<img width="1600" height="877" alt="image" src="https://github.com/user-attachments/assets/b840f98f-e883-4c86-8563-1930e7445f0c" />
-<img width="1600" height="865" alt="image" src="https://github.com/user-attachments/assets/1ff67186-ed00-4a2c-b214-14f52576d620" />
-<img width="1600" height="873" alt="image" src="https://github.com/user-attachments/assets/9a94cf21-d126-4cf0-a631-e726dc7e594a" />
+The PWM duty cycle is calculated as:
 
+```math
+D=\frac{PWM}{255}\times100\%
+```
 
-5.2 Experimentally Tuned PID Gains
+### 6.2 PWM Switching and Control Timing
 
-The controller gains were tuned directly on the physical prototype using a sequential method: (1) set $K_i = K_d = 0$ and increase $K_p$ until the wheels resist falling; (2) increase $K_d$ to damp overshoot and oscillation; (3) keep $K_i = 0$ since no persistent steady-state lean required integral correction.
+The system uses three independent timing rates:
 
-Tuning Stage
+| Timing Parameter | Frequency |
+|:---|---:|
+| PWM Switching Frequency | 1 kHz |
+| PID Control Loop | 100 Hz |
+| Sensor Sampling | MPU6050 DMP FIFO update rate |
 
-$K_p$
+<img src="https://github.com/user-attachments/assets/775cd96a-bd2c-4ded-bb07-b084c0eae239" width="100%" alt="PWM control timing and motor actuation"/>
 
-$K_i$
+<img src="https://github.com/user-attachments/assets/47ba0ea1-90b1-418b-ae1f-73607cc61f71" width="100%" alt="Motor PWM signal and control analysis"/>
 
-$K_d$
+### 6.3 Dead-Zone Compensation
 
-Observed Prototype Behaviour
+Due to static friction, the DC motors may not rotate when the PWM command is too low.
 
-Initial Test Code
+A minimum PWM threshold of 55 is introduced to overcome the motor dead zone.
 
-18
+| Tilt Error | PWM Command | Duty Cycle |
+|---:|---:|---:|
+| 1° | 55 | 21.6% |
+| 2° | 55 | 21.6% |
+| 3° | 75 | 29.4% |
+| 5° | 125 | 49.0% |
+| 8° | 200 | 78.4% |
+| 10° | 250 | 98.0% |
+| ≥11° | 255 | 100% |
 
-0
+*Illustrative proportional-only values using Kp = 25, with minimum and maximum PWM limits applied.*
 
-0.8
+---
 
-Baseline starting values; weaker restoring response.
+## 7. Embedded Firmware Architecture and Safety
 
-Latest Final Code
+The ESP8266 NodeMCU executes sensor acquisition, PID calculation, and motor control operations.
 
-25
+Earlier firmware iterations used PID_v1 and LMotorController libraries. The final implementation uses direct PWM and digital direction control to simplify motor actuation and reduce software overhead.
 
-0
+### 7.1 Firmware Workflow
 
-1
+<img src="https://github.com/user-attachments/assets/6b687346-8d8a-4359-9d6f-b169699d4acc" width="100%" alt="Embedded firmware architecture and workflow"/>
 
-Stable, responsive self-balancing achieved.
+**Main Firmware Operations**
 
-<img width="1600" height="885" alt="image" src="https://github.com/user-attachments/assets/cd249f72-48fb-4763-b52b-b6a315415a45" />
+1. Initialise the ESP8266 and I²C communication.
+2. Initialise the MPU6050 and DMP.
+3. Perform 500-sample sensor calibration.
+4. Read the pitch angle from the sensor.
+5. Convert the angle from radians to degrees.
+6. Apply low-pass filtering.
+7. Check the safety conditions.
+8. Calculate the PID controller output.
+9. Limit the output to the PWM range.
+10. Control motor direction and speed.
+11. Repeat the process at 100 Hz.
 
+### 7.2 Safety Cut-Off
 
-Engineering Note: The reported gains ($K_p = 25, K_i = 0, K_d = 1$) are expressed in PWM counts per degree (experimentally tuned) rather than physical acceleration units ($\text{m/s}^2\text{/rad}$).
+A latched safety mechanism stops both motors when:
 
-5.3 Simplified Stability Analysis (Routh–Hurwitz Criterion)
+- The pitch angle exceeds ±60°.
+- Sensor communication fails or a timeout occurs.
 
-Neglecting friction and treating wheel acceleration $u = \ddot{x}$ as the control input, the linearised pitch equation simplifies to:
+The fault remains latched until a reset is performed, preventing unintended motor operation after a critical error.
 
-$$\ddot{\theta} = \frac{g}{l_{\text{eff}}}\theta - \frac{1}{l_{\text{eff}}}u, \qquad l_{\text{eff}} = \frac{I + ml^2}{ml}$$
+### 7.3 Monitoring and Data Logging
 
-Without control ($u = 0$), the characteristic equation gives poles at $s = \pm\sqrt{g / l_{\text{eff}}}$. The positive real pole confirms open-loop instability. Applying PD feedback $u = K_p'\theta + K_d'\dot{\theta}$ produces the closed-loop characteristic equation:
+Real-time pitch monitoring and data logging are performed through the Arduino Serial Monitor and Serial Plotter at 115200 baud.
 
-$$s^2 + \underbrace{\left(\frac{K_d'}{l_{\text{eff}}}\right)}_{a_1}s + \underbrace{\left(\frac{K_p' - g}{l_{\text{eff}}}\right)}_{a_0} = 0$$
+---
 
-Constructing the Routh array:
+## 8. Bill of Materials and Cost Analysis
 
-Row
+| Component | Specification | Quantity | Cost (INR) |
+|:---|:---|---:|---:|
+| Microcontroller | ESP8266 NodeMCU | 1 | ₹489 |
+| IMU Sensor | MPU6050 | 1 | ₹199 |
+| Motor Driver | L298N Dual H-Bridge | 1 | ₹198 |
+| DC Gear Motors | BO Motor, 1:48 Gear Ratio | 2 | ₹88 |
+| Battery | 3.7 V, 2200 mAh Li-ion Cells | 3 | ₹507 |
+| Mechanical and Wiring | Steel Chassis, Wheels and Jumpers | — | ₹650 |
+| **Total Project Cost** | | | **₹2,131** |
 
-Column 1
+---
 
-Column 2
+## 9. Experimental Validation and Engineering Challenges
 
-$s^2$
+### 9.1 Challenges Addressed
 
-$1$
+| Engineering Challenge | Improvement Implemented |
+|:---|:---|
+| Missing library dependencies | Replaced external motor and PID libraries with direct control routines. |
+| Sensor angle mismatch | Corrected radian-to-degree conversion. |
+| Initial sensor bias | Introduced 500-sample startup calibration. |
+| Sensor noise | Implemented first-order low-pass filtering. |
+| High software-PWM overhead | Reduced PWM frequency from 10 kHz to 1 kHz. |
+| Unexpected motor cut-offs | Improved safety-latch checks and motor polarity configuration. |
+| Motor dead zone | Introduced minimum PWM compensation. |
+| Boot-pin conflicts | Reviewed GPIO configuration and startup conditions. |
 
-$a_0$
+### 9.2 Current Limitations
 
-$s^1$
+- The current PID implementation focuses on maintaining upright balance rather than precise position holding.
+- Wheel encoders are not included for displacement and velocity feedback.
+- The L298N introduces voltage losses during motor operation.
+- Wireless monitoring and real-time PID gain adjustment are not yet implemented.
 
-$a_1$
+### 9.3 Future Scope
 
-$0$
+- Implement Linear Quadratic Regulator (LQR) and full state-feedback control.
+- Integrate wheel encoders for velocity and position estimation.
+- Replace L298N with a more efficient MOSFET-based motor driver such as TB6612FNG.
+- Develop Wi-Fi-based remote monitoring and PID tuning.
+- Compare DMP-based orientation estimation with a custom Kalman filter.
+- Improve autonomous navigation and motion control.
 
-$s^0$
+---
 
-$a_0$
+## 10. Repository Contents
 
-—
+The repository contains the firmware, project documentation, hardware information, and experimental resources.
 
-For no sign changes in the first column (all poles strictly in the left half-plane), the system requires $a_1 > 0$ and $a_0 > 0$, yielding the fundamental stability conditions:
+| File Extension | Description |
+|:---|:---|
+| `.ino` | Arduino / ESP8266 firmware |
+| `.h` | Supporting header files |
+| `.cpp` | Supporting source files |
+| `.pdf` | Project documentation and reports |
+| `.png`, `.jpg` | Project photographs and diagrams |
+| `.mp4` | Experimental demonstration videos |
 
-$$K_p' > g \quad (9.81\text{ m/s}^2) \qquad \text{and} \qquad K_d' > 0$$
+*The actual repository contents depend on the files uploaded.*
 
-6. Actuation, PWM Control & Motor Drive
+---
 
-It is critical to distinguish between three independent timing rates in the system:
+## 11. References
 
-PWM Switching Frequency ($f_{\text{PWM}}$): $1\text{ kHz}$ ($T_{\text{PWM}} = 1\text{ ms}$) in the latest code (reduced from $10\text{ kHz}$ to conserve ESP8266 software-PWM CPU overhead).
+1. Jeff Rowberg – I2Cdev and MPU6050 Libraries, GitHub Repository.
+2. Brett Beauregard – Arduino PID Library, GitHub Repository.
+3. Arduino ESP8266 Core Documentation – `analogWrite()` and `analogWriteFreq()`.
+4. InvenSense – MPU-6000 and MPU-6050 Product Specification.
+5. STMicroelectronics – L298 Dual Full-Bridge Driver Datasheet.
+6. K. Ogata – *Modern Control Engineering*, Pearson.
+7. N. S. Nise – *Control Systems Engineering*, Wiley.
+8. R. C. Dorf and R. H. Bishop – *Modern Control Systems*, Pearson.
+9. MathWorks – MATLAB, Control System Toolbox and Simulink Documentation.
 
-Control-Loop Frequency ($f_c$): $100\text{ Hz}$ ($\Delta t = 10\text{ ms}$). Exactly 10 PWM cycles occur within each PID control interval.
+---
 
-Sensor Sampling Rate: Governed internally by the MPU6050 DMP FIFO update rate.
+## 12. Project Team
 
-<img width="1600" height="899" alt="image" src="https://github.com/user-attachments/assets/775cd96a-bd2c-4ded-bb07-c084c0eae239" />
-<img width="1600" height="863" alt="image" src="https://github.com/user-attachments/assets/47ba0ea1-90b1-418b-ae1f-73607cc61f71" />
+**Ajay S**  
+Register Number: 2026608027
 
+**Programme:** M.E. Mechatronics Engineering  
+**Department:** Production Technology  
+**Institution:** Madras Institute of Technology, Anna University, Chennai.
 
-6.1 Duty Cycle & Dead-Zone Compensation
+---
 
-The 8-bit PWM command maps to duty cycle $D = \frac{\text{PWM}}{255} \times 100\%$. Because DC gear motors exhibit static friction (dead zone), small commands are raised to a minimum active drive threshold of $\text{PWM}_{\min} = 55$ ($21.6\%$ duty cycle).
-
-With $K_p = 25$ (neglecting derivative action for illustration):
-
-Minimum PWM threshold ($55$) is reached at an error of $55 / 25 = \mathbf{2.2^\circ}$.
-
-Full saturation ($255$) is reached at an error of $255 / 25 = \mathbf{10.2^\circ}$.
-
-Tilt Error ($^\circ$)
-
-$25 \times \text{Error}$
-
-Output PWM (after limits)
-
-Duty Cycle ($D$)
-
-High Time @ $1\text{ kHz}$
-
-$1.0^\circ$
-
-$25$
-
-$55$ (min clamp)
-
-$21.6\%$
-
-$216\ \mu\text{s}$
-
-$2.0^\circ$
-
-$50$
-
-$55$ (min clamp)
-
-$21.6\%$
-
-$216\ \mu\text{s}$
-
-$3.0^\circ$
-
-$75$
-
-$75$
-
-$29.4\%$
-
-$294\ \mu\text{s}$
-
-$5.0^\circ$
-
-$125$
-
-$125$
-
-$49.0\%$
-
-$490\ \mu\text{s}$
-
-$8.0^\circ$
-
-$200$
-
-$200$
-
-$78.4\%$
-
-$784\ \mu\text{s}$
-
-$10.0^\circ$
-
-$250$
-
-$250$
-
-$98.0\%$
-
-$980\ \mu\text{s}$
-
-$\ge 11.0^\circ$
-
-$\ge 275$
-
-$255$ (max clamp)
-
-$100.0\%$
-
-$1000\ \mu\text{s}$
-
-7. Embedded Firmware Architecture & Safety Cut-Off
-
-Earlier iterations used PID_v1.h and LMotorController.h; the final firmware replaces the motor library with direct PWM and direction control for deterministic timing and per-motor direction multipliers.
-
-setup():
-  Init I2C (SDA=D2, SCL=D1), MPU6050 & DMP
-  Set analogWriteFreq(1000 Hz) and 8-bit PWM range (0–255)
-  calibrate(): Average 500 stationary readings -> store upright offset
-
-loop() [every 10,000 us / 100 Hz]:
-  Read DMP FIFO packet -> compute pitch (rad -> deg)
-  Subtract offset & apply low-pass filter
-  IF |pitch| > 60° OR sensor_timeout:
-      Stop both motors & LATCH safety fault (requires reset)
-  ELSE:
-      e = setpoint - pitch
-      u = Kp*e + Ki*sum(e)*dt - Kd*rate
-      u = clamp(u, -255, +255)
-      Set IN1–IN4 direction from sign(u) * motor_multiplier
-      pwm = max(|u|, MIN_PWM=55) [with optional ramp limiting]
-      analogWrite(ENA, pwm); analogWrite(ENB, pwm)
-
-<img width="1600" height="874" alt="image" src="https://github.com/user-attachments/assets/6b687346-8d8a-4359-9d6f-b169699d4acc" />
-
-
-Data logging and real-time pitch inspection are performed over Serial at $115200\text{ bps}$ using the Arduino Serial Plotter.
-
-8. Bill of Materials & Cost Analysis
-
-Component
-
-Model / Specification
-
-Qty
-
-Cost (INR)
-
-Microcontroller
-
-ESP8266 NodeMCU ($3.3\text{ V}$ logic, Wi-Fi)
-
-1
-
-Rs. 489
-
-Inertial Sensor
-
-MPU6050 (3-axis Accel + Gyro, $\text{I}^2\text{C}$, DMP)
-
-1
-
-Rs. 199
-
-Motor Driver
-
-L298N Dual H-Bridge Module
-
-1
-
-Rs. 198
-
-DC Gear Motors
-
-BO Motor ($3\text{–}12\text{ V}$, $1:48$ gear ratio, $60\text{–}500\text{ RPM}$)
-
-2
-
-Rs. 88
-
-Battery Pack
-
-Li-ion Cells ($3.7\text{ V}$, $2200\text{ mAh}$)
-
-3
-
-Rs. 507
-
-Mechanical & Wiring
-
-2-deck steel chassis, $65\text{ mm}$ BO-65Y wheels, jumpers
-
-—
-
-Rs. 650
-
-Total Project Cost
-
-
-
-
-
-Rs. 2,131
-
-9. Experimental Validation, Challenges & Future Scope
-
-9.1 Key Engineering Challenges Resolved
-
-Missing Library Dependencies: Replaced LMotorController and PID_v1 with lightweight direct PWM/direction control routines to reduce overhead and improve ESP8266 compatibility.
-
-Unit Mismatch & Bias Drift: Identified that raw DMP output was in radians (causing $72.8^\circ$ misreads), converted to degrees, and eliminated the $0.9^\circ$ static offset via 500-sample start-up averaging.
-
-Software PWM CPU Load: Lowered PWM frequency from $10\text{ kHz}$ to $1\text{ kHz}$ to prevent ESP8266 watchdog resets and preserve deterministic $100\text{ Hz}$ PID loop execution.
-
-Unexpected Motor Cut-Offs: Resolved by checking safety-latch triggers, correcting motor polarity multipliers, and accounting for NodeMCU boot-pin conflicts on D3/D4.
-
-9.2 Current Limitations & Future Work
-
-Control Architecture: Upgrade from PID (which balances in place without position hold) to Linear Quadratic Regulator (LQR) or full state-feedback control using wheel encoders for velocity and displacement feedback.
-
-Hardware Efficiency: Replace the bipolar L298N driver ($\approx 2\text{ V}$ drop) with a MOSFET-based driver such as the TB6612FNG to improve efficiency and reduce battery sag sensitivity.
-
-Wireless Telemetry: Leverage the ESP8266's onboard Wi-Fi for real-time PID gain tuning and remote steering.
-
-State Estimation: Compare DMP output against a custom discrete Kalman filter implementation.
-
-10. References
-
-J. Rowberg, i2cdevlib: I2Cdev and MPU6050 libraries, GitHub Repository.
-
-B. Beauregard, Arduino PID Library, GitHub Repository.
-
-Arduino ESP8266 Core Documentation: analogWrite() and analogWriteFreq().
-
-InvenSense, MPU-6000 and MPU-6050 Product Specification.
-
-STMicroelectronics, L298 Dual Full-Bridge Driver Datasheet.
-
-K. Ogata, Modern Control Engineering, Pearson.
-
-N. S. Nise, Control Systems Engineering, Wiley.
-
-R. C. Dorf and R. H. Bishop, Modern Control Systems, Pearson.
-
-MathWorks, MATLAB, Control System Toolbox and Simulink Documentation.
+*This project was developed as part of the M.E. Mechatronics Engineering academic project work. The repository is intended for educational, technical reference, and further development purposes.*
