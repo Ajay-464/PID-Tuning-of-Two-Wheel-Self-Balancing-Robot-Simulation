@@ -1,0 +1,60 @@
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-1'
+Constraint Name: Lock1
+Error Details: Constraint is not supported. The constraint has been exported as unknown constraint.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-1'
+Constraint Name: Lock1
+Error Details: Constraint geometry is not supported. The constraint geometry has been exported as unknown geometry.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-1'
+Constraint Name: Lock1
+Error Details: Constraint geometry is not supported. The constraint geometry has been exported as unknown geometry.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-2'
+Constraint Name: Lock2
+Error Details: Constraint is not supported. The constraint has been exported as unknown constraint.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-2'
+Constraint Name: Lock2
+Error Details: Constraint geometry is not supported. The constraint geometry has been exported as unknown geometry.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-2'
+Constraint Name: Lock2
+Error Details: Constraint geometry is not supported. The constraint geometry has been exported as unknown geometry.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-4'
+Constraint Name: Lock3
+Error Details: Constraint is not supported. The constraint has been exported as unknown constraint.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-4'
+Constraint Name: Lock3
+Error Details: Constraint geometry is not supported. The constraint geometry has been exported as unknown geometry.
+---------------------------------------------------------------------------------
+Constrained Instances: 'CHASIS2021_2-1', 'connectingrod-4'
+Constraint Name: Lock3
+Error Details: Constraint geometry is not supported. The constraint geometry has been exported as unknown geometry.
+---------------------------------------------------------------------------------
+Constrained Instances: 'MOTOR_CONNECT_2021_1-2', 'bo_dcmotor-1/Nody.STEP-1'
+Constraint Name: Coincident15
+Error Details: Constrained components are not resolved. Resolve components and try again. The constraint has been ignored.
+---------------------------------------------------------------------------------
+Constrained Instances: 'MOTOR_CONNECT_2021_1-2', 'bo_dcmotor-1/Nody.STEP-1'
+Constraint Name: Coincident16
+Error Details: Constrained components are not resolved. Resolve components and try again. The constraint has been ignored.
+---------------------------------------------------------------------------------
+Constrained Instances: 'MOTOR_CONNECT_2021_1-2', 'bo_dcmotor-1/Nody.STEP-1'
+Constraint Name: Coincident17
+Error Details: Constrained components are not resolved. Resolve components and try again. The constraint has been ignored.
+---------------------------------------------------------------------------------
+Constrained Instances: 'MOTOR_CONNECT_2021_1-1', 'bo_dcmotor-2/Nody.STEP-1'
+Constraint Name: Coincident18
+Error Details: Constrained components are not resolved. Resolve components and try again. The constraint has been ignored.
+---------------------------------------------------------------------------------
+Constrained Instances: 'MOTOR_CONNECT_2021_1-1', 'bo_dcmotor-2/Nody.STEP-1'
+Constraint Name: Parallel3
+Error Details: Constrained components are not resolved. Resolve components and try again. The constraint has been ignored.
+---------------------------------------------------------------------------------
+Constrained Instances: 'MOTOR_CONNECT_2021_1-1', 'bo_dcmotor-2/Nody.STEP-1'
+Constraint Name: Coincident21
+Error Details: Constrained components are not resolved. Resolve components and try again. The constraint has been ignored.
+---------------------------------------------------------------------------------

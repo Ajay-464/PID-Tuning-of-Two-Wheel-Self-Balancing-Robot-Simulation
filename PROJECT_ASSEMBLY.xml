@@ -1,0 +1,675 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<SimscapeMultibodyImportXML version="2.0" xmlns="urn:mathworks:SimscapeMultibody:import" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Created by="" on="09/23/26||19:46:34" using="Simscape Multibody Link Version 7.4" from="SolidWorks 29.0.0"/>
+<ModelUnits mass="kilogram" length="millimeter"/>
+<DataUnits mass="kilogram" length="meter"/>
+<RootAssembly name="PROJECT_ASSEMBLY" uid="PROJECT_ASSEMBLY" version="212">
+<AssemblyFile name="PROJECT_ASSEMBLY.SLDASM" type="SolidWorks Assembly"/>
+<InstanceTree>
+<Instance name="connectingrod-4" uid="connectingrod-4" entityUid="connectingrod*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>-0.11643350074632737 -0.097387602938623336 -0.011114988797862685</Translation>
+</Transform>
+</Instance>
+<Instance name="MOTOR_CONNECT_2021_1-2" uid="MOTOR_CONNECT_2021_1-2" entityUid="MOTOR_CONNECT_2021_1*:*Default">
+<Transform>
+<Rotation>0 1 0 -3.0169103930031419e-16 0 -1 -1 0 3.0169103930031419e-16</Rotation>
+<Translation>0.00056649925367265302 -0.10851260293862335 0.025385011202137285</Translation>
+</Transform>
+</Instance>
+<Instance name="MOTOR_CONNECT_2021_1-1" uid="MOTOR_CONNECT_2021_1-1" entityUid="MOTOR_CONNECT_2021_1*:*Default">
+<Transform>
+<Rotation>0 0.99999999999999989 -1.0885389811754462e-16 0 -1.0885389811754463e-16 -0.99999999999999978 -0.99999999999999989 0 0</Rotation>
+<Translation>-0.10643350074632733 -0.10851260293862333 0.025385011202137275</Translation>
+</Transform>
+</Instance>
+<Instance name="connectingrod-3" uid="connectingrod-3" entityUid="connectingrod*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>-0.11643350074632736 -0.097387602938623336 0.063885011202137326</Translation>
+</Transform>
+</Instance>
+<Instance name="connectingrod-2" uid="connectingrod-2" entityUid="connectingrod*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.013566499253672664 -0.097387602938623336 -0.011114988797862685</Translation>
+</Transform>
+</Instance>
+<Instance name="bo_dcmotor-1" uid="bo_dcmotor-1" entityUid="bo_dcmotor" rigid="true">
+<Transform>
+<Rotation>0 0.99999999999999989 0 1 0 -7.0360384185619296e-15 -7.0360384185619296e-15 0 -1.0000000000000002</Rotation>
+<Translation>-0.01562993781144336 -0.12214697253711812 0.077753561254463407</Translation>
+</Transform>
+</Instance>
+<Instance name="bo_dcmotor-2" uid="bo_dcmotor-2" entityUid="bo_dcmotor" rigid="true">
+<Transform>
+<Rotation>1.0885389811754408e-16 1 0 1 -1.0885389811754465e-16 -7.2025718722557031e-15 -7.2025718722557031e-15 0 -1</Rotation>
+<Translation>-0.11562993781144335 -0.18874443635301938 0.077753561254463394</Translation>
+</Transform>
+</Instance>
+<Instance name="BOMOTOR_2.STEP-2" uid="BOMOTOR_2.STEP-2" entityUid="BOMOTOR_2.STEP" rigid="true">
+<Transform>
+<Rotation>-1 0 2.7419624485218246e-15 0 -1 0 2.7419624485218246e-15 0 1</Rotation>
+<Translation>-0.11565350074632731 -0.10863760293862333 0.026385011202137265</Translation>
+</Transform>
+<Instance name="Real Bo Motor Gear Box.STEP-1" uid="Real Bo Motor Gear Box.STEP-1" grounded="true" entityUid="Real Bo Motor Gear Box.STEP*:*Default">
+<Transform>
+<Rotation>-2.9999999999999998e-15 0 1 0 1 0 -1 0 -2.9999999999999998e-15</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+<Instance name="Shaft.STEP-1" uid="Shaft.STEP-1" grounded="true" entityUid="Shaft.STEP*:*Default">
+<Transform>
+<Rotation>0 0 1 0.99215553421916869 -0.12500958330574494 0 0.12500958330574494 0.99215553421916869 0</Rotation>
+<Translation>0 0 -0.0074999999999999997</Translation>
+</Transform>
+</Instance>
+<Instance name="Real Wheel.STEP-1" uid="Real Wheel.STEP-1" grounded="true" entityUid="Real Wheel.STEP*:*Default">
+<Transform>
+<Rotation>1 9.1527726042390235e-16 1.778276563572415e-15 0 -0.88913828178620746 0.45763863021195123 2.0000000000000005e-15 -0.45763863021195123 -0.88913828178620746</Rotation>
+<Translation>0.016951988602416021 -0.028771804949757007 0.037299455169163984</Translation>
+</Transform>
+</Instance>
+<Instance name="Real Bo Motor Frame.STEP-1" uid="Real Bo Motor Frame.STEP-1" grounded="true" entityUid="Real Bo Motor Frame.STEP*:*Default">
+<Transform>
+<Rotation>-1 2.9999999999999998e-15 0 0 0 1 2.9999999999999998e-15 1 0</Rotation>
+<Translation>0 0 0.018499999999999999</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="BOMOTOR_2.STEP-1" uid="BOMOTOR_2.STEP-1" entityUid="BOMOTOR_2.STEP" rigid="true">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.01278649925367303 -0.10863760293862335 0.026385011202136072</Translation>
+</Transform>
+<Instance name="Real Bo Motor Gear Box.STEP-1" uid="Real Bo Motor Gear Box.STEP-1" grounded="true" entityUid="Real Bo Motor Gear Box.STEP*:*Default">
+<Transform>
+<Rotation>-2.9999999999999998e-15 0 1 0 1 0 -1 0 -2.9999999999999998e-15</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+<Instance name="Shaft.STEP-1" uid="Shaft.STEP-1" grounded="true" entityUid="Shaft.STEP*:*Default">
+<Transform>
+<Rotation>0 0 1 0.99215553421916869 -0.12500958330574494 0 0.12500958330574494 0.99215553421916869 0</Rotation>
+<Translation>0 0 -0.0074999999999999997</Translation>
+</Transform>
+</Instance>
+<Instance name="Real Wheel.STEP-1" uid="Real Wheel.STEP-1" grounded="true" entityUid="Real Wheel.STEP*:*Default">
+<Transform>
+<Rotation>1 9.1527726042390215e-16 1.778276563572415e-15 0 -0.88913828178620746 0.45763863021195123 2.0000000000000002e-15 -0.45763863021195123 -0.88913828178620746</Rotation>
+<Translation>0.016951988602416 -0.028771804949757007 0.037299455169163998</Translation>
+</Transform>
+</Instance>
+<Instance name="Real Bo Motor Frame.STEP-1" uid="Real Bo Motor Frame.STEP-1" grounded="true" entityUid="Real Bo Motor Frame.STEP*:*Default">
+<Transform>
+<Rotation>-1 2.9999999999999998e-15 0 0 0 1 2.9999999999999998e-15 1 0</Rotation>
+<Translation>0 0 0.018500000000000003</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="connectingrod-1" uid="connectingrod-1" entityUid="connectingrod*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.013566499253672662 -0.097387602938623336 0.063885011202137326</Translation>
+</Transform>
+</Instance>
+<Instance name="BASEPLATE20211-1" uid="BASEPLATE20211-1" grounded="true" entityUid="BASEPLATE20211*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>-0.051433500746327368 -0.00038760293862333131 0.026385011202137328</Translation>
+</Transform>
+</Instance>
+<Instance name="CHASIS2021_2-1" uid="CHASIS2021_2-1" entityUid="CHASIS2021_2*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>-0.051433500746327361 -0.097387602938623336 0.026385011202137321</Translation>
+</Transform>
+</Instance>
+</InstanceTree>
+<Constraints>
+<Concentric name="Concentric1">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>-0.065000000000000002 0 0.037499999999999999</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>connectingrod-3</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident1">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>0 0.0030000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>connectingrod-3</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric2">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>0.06500000000000003 0 0.037499999999999999</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>connectingrod-1</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident2">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>0 0.0030000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>connectingrod-1</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric3">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>0.06500000000000003 0 -0.037500000000000012</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>connectingrod-2</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident3">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>0 0.0030000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>connectingrod-2</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric4">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>-0.065000000000000002 0 -0.037500000000000012</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>connectingrod-4</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident5">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BASEPLATE20211-1</Uid>
+</InstancePath>
+<Position>0 0.0030000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>connectingrod-4</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric5">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>-0.065000000000000002 0 0.037500000000000006</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>connectingrod-3</Uid>
+</InstancePath>
+<Position>0 0.10000000000000001 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident6">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>connectingrod-3</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<UnknownConstraint name="Lock1">
+<ConstraintGeometry geomType="Unknown">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="Unknown">
+<InstancePath>
+<Uid>connectingrod-1</Uid>
+</InstancePath>
+</ConstraintGeometry>
+</UnknownConstraint>
+<UnknownConstraint name="Lock2">
+<ConstraintGeometry geomType="Unknown">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="Unknown">
+<InstancePath>
+<Uid>connectingrod-2</Uid>
+</InstancePath>
+</ConstraintGeometry>
+</UnknownConstraint>
+<UnknownConstraint name="Lock3">
+<ConstraintGeometry geomType="Unknown">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="Unknown">
+<InstancePath>
+<Uid>connectingrod-4</Uid>
+</InstancePath>
+</ConstraintGeometry>
+</UnknownConstraint>
+<Coincident name="Coincident7">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>0 0.00025000000000000022 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-1</Uid>
+</InstancePath>
+<Position>-0.018499999999999989 0.0030000000000000027 -0.011249999999999996</Position>
+<Axis>0 0 -0.99999999999999978</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident8">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>-0.051999999999999984 0.00025000000000000022 0.017499999999999946</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-1</Uid>
+</InstancePath>
+<Position>0 0.0030000000000000027 0</Position>
+<Axis>0 0.99999999999999989 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident10">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>-0.054999999999999986 0.00025000000000000022 0.017499999999999946</Position>
+<Axis>0 0 -1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-1</Uid>
+</InstancePath>
+<Position>-0.018499999999999989 0.0030000000000000027 -0.011249999999999996</Position>
+<Axis>-0.99999999999999989 0 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident11">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>0 0.00025000000000000022 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-2</Uid>
+</InstancePath>
+<Position>-0.018499999999999999 0.0030000000000000001 -0.011249999999999996</Position>
+<Axis>0 0 -1</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident12">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>0.055 0.00025000000000000022 0.01749999999999996</Position>
+<Axis>0 0 -1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-2</Uid>
+</InstancePath>
+<Position>-0.018499999999999999 0.0030000000000000001 -0.011249999999999996</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident13">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>0.055 0.00025000000000000022 0.01749999999999996</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-2</Uid>
+</InstancePath>
+<Position>0 0.0030000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident22">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-2</Uid>
+</InstancePath>
+<Position>0 0.0030000000000000001 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BOMOTOR_2.STEP-1</Uid>
+<Uid>Real Bo Motor Gear Box.STEP-1</Uid>
+</InstancePath>
+<Position>0.017500000000000002 0.0092499999999999943 -0.009219999999999999</Position>
+<Axis>0 0 -1</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident23">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-2</Uid>
+</InstancePath>
+<Position>-0.018499999999999999 0.0030000000000000001 -0.011249999999999996</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BOMOTOR_2.STEP-1</Uid>
+<Uid>Real Bo Motor Gear Box.STEP-1</Uid>
+</InstancePath>
+<Position>-0.017500000000000005 -0.011249999999999996 0.009219999999999999</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident24">
+<ConstraintGeometry geomType="line">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>0.055 0 -0.01750000000000004</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BOMOTOR_2.STEP-1</Uid>
+<Uid>Real Bo Motor Gear Box.STEP-1</Uid>
+</InstancePath>
+<Position>0.017500000000000002 0.011249999999999996 0.009219999999999999</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident25">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 -0.99999999999999989 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BOMOTOR_2.STEP-2</Uid>
+<Uid>Real Bo Motor Gear Box.STEP-1</Uid>
+</InstancePath>
+<Position>0.017500000000000002 0.0092499999999999943 -0.009220000000000006</Position>
+<Axis>0 0 -1</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident26">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>MOTOR_CONNECT_2021_1-1</Uid>
+</InstancePath>
+<Position>-0.018499999999999989 0.0030000000000000027 -0.011249999999999996</Position>
+<Axis>-0.99999999999999989 0 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BOMOTOR_2.STEP-2</Uid>
+<Uid>Real Bo Motor Gear Box.STEP-1</Uid>
+</InstancePath>
+<Position>-0.017500000000000005 -0.011249999999999996 0.0092199999999999921</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident27">
+<ConstraintGeometry geomType="line">
+<InstancePath>
+<Uid>CHASIS2021_2-1</Uid>
+</InstancePath>
+<Position>-0.054999999999999986 0 0.017499999999999946</Position>
+<Axis>0 0 -1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>BOMOTOR_2.STEP-2</Uid>
+<Uid>Real Bo Motor Gear Box.STEP-1</Uid>
+</InstancePath>
+<Position>0.017500000000000002 -0.011249999999999996 0.0092199999999999921</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+</Constraints>
+</RootAssembly>
+<Assemblies>
+<Assembly name="bo_dcmotor" uid="bo_dcmotor" version="106">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="bo_dcmotor.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="BOMOTOR_2.STEP" uid="BOMOTOR_2.STEP" version="103">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="BOMOTOR_2.STEP.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+</Assemblies>
+<Parts>
+<Part name="BASEPLATE20211" uid="BASEPLATE20211*:*Default" version="111">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="BASEPLATE20211.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.042410707993412303</Mass>
+<CenterOfMass>0 0.0015 0</CenterOfMass>
+<Inertia>3.1705477739716319e-05 0.00011039564757387342 7.8753785896147215e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="BASEPLATE20211_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Diffuse r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Specular r="0.396078431372549" g="0.40980392156862744" b="0.46666666666666667" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="CHASIS2021_2" uid="CHASIS2021_2*:*Default" version="125">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="CHASIS2021_2.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.042358207993412292</Mass>
+<CenterOfMass>0 0.0015017042151549761 0</CenterOfMass>
+<Inertia>3.1700018710443274e-05 0.0001102399806988734 7.8603378741874186e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="CHASIS2021_2_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Diffuse r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Specular r="0.396078431372549" g="0.40980392156862744" b="0.46666666666666667" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="MOTOR_CONNECT_2021_1" uid="MOTOR_CONNECT_2021_1*:*Default" version="122">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="MOTOR_CONNECT_2021_1.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0022539283945763656</Mass>
+<CenterOfMass>-0.00043788035567332833 0.0015000000000000002 0</CenterOfMass>
+<Inertia>1.0462501449748783e-07 3.700668057332799e-07 2.6882268382765658e-07 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="MOTOR_CONNECT_2021_1_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Diffuse r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Specular r="0.396078431372549" g="0.40980392156862744" b="0.46666666666666667" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Real Bo Motor Frame.STEP" uid="Real Bo Motor Frame.STEP*:*Default" version="102">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Real Bo Motor Frame.STEP.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0087762247068656624</Mass>
+<CenterOfMass>0 0.014536969514017482 0</CenterOfMass>
+<Inertia>8.7997765378444672e-07 4.1918975189147601e-07 8.0316364959911726e-07 0 -1.5684186944452681e-13 0</Inertia>
+</MassProperties>
+<GeometryFile name="Real Bo Motor Frame.STEP_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Diffuse r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Specular r="0.396078431372549" g="0.40980392156862744" b="0.46666666666666667" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Real Bo Motor Gear Box.STEP" uid="Real Bo Motor Gear Box.STEP*:*Default" version="102">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Real Bo Motor Gear Box.STEP.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0046355071060059493</Mass>
+<CenterOfMass>-0.0040911401029601769 0 -6.891905981807211e-06</CenterOfMass>
+<Inertia>5.100274137681024e-07 1.209939570835072e-06 1.3010302713997827e-06 0 8.3184593291889678e-10 0</Inertia>
+</MassProperties>
+<GeometryFile name="Real Bo Motor Gear Box.STEP_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="0.50196078431372548" a="1"/>
+<Diffuse r="1" g="1" b="0.50196078431372548" a="1"/>
+<Specular r="0.5" g="0.5" b="0.25098039215686274" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Real Wheel.STEP" uid="Real Wheel.STEP*:*Default" version="102">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Real Wheel.STEP.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.029734139600060234</Mass>
+<CenterOfMass>0.0096679867289143299 -0.0050804368502711762 0.053000000007338323</CenterOfMass>
+<Inertia>2.0378836230929663e-05 1.2291036365763861e-05 1.2291386139961873e-05 -3.0845468963466409e-11 1.2593785017511062e-14 8.9747835965081674e-11</Inertia>
+</MassProperties>
+<GeometryFile name="Real Wheel.STEP_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Diffuse r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Specular r="0.396078431372549" g="0.40980392156862744" b="0.46666666666666667" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Shaft.STEP" uid="Shaft.STEP*:*Default" version="102">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Shaft.STEP.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.00079221532555451843</Mass>
+<CenterOfMass>0 0 0</CenterOfMass>
+<Inertia>8.4174927687046526e-08 8.4483330971624938e-08 2.8488503599981522e-09 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Shaft.STEP_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.5" g="0.5" b="0.5" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="connectingrod" uid="connectingrod*:*Default" version="111">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="connectingrod.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.002827433388230815</Mass>
+<CenterOfMass>0 0.049999999999999989 0</CenterOfMass>
+<Inertia>2.3625562153158642e-06 1.2723450247038673e-08 2.3625562153158642e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="connectingrod_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Diffuse r="0.792156862745098" g="0.81960784313725488" b="0.93333333333333335" a="1"/>
+<Specular r="0.396078431372549" g="0.40980392156862744" b="0.46666666666666667" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+</Parts>
+</SimscapeMultibodyImportXML>
